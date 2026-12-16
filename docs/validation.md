@@ -107,4 +107,4 @@ redacted for publication.
   technical artifacts needed to reproduce the privilege flow are not
   published.
 
-<p align="center"><sub>See also: <a href="architecture.html">Architecture</a> · <a href="security-ethics.html">Security &amp; ethics</a></sub></p>
+*See also: [Architecture](architecture.md) · [Security & ethics](security-ethics.md) · [FAQ](faq.md)*

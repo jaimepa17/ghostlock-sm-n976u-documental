@@ -112,4 +112,4 @@ device policy and remain enforced.
 - The architecture is specific to this device and platform version; porting
   requires dedicated validation.
 
-<p align="center"><sub>See also: <a href="overview.md">Overview</a> · <a href="validation.md">Validation &amp; results</a> · <a href="engineering-notes.md">Engineering notes</a></sub></p>
+*See also: [Overview](overview.md) · [Validation & results](validation.md) · [Engineering notes](engineering-notes.md)*

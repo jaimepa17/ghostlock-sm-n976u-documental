@@ -18,12 +18,12 @@ Samsung Galaxy Note10+ 5G (SM-N976U).**
 
 | | |
 |---|---|
-| **[Overview](docs/overview.html)** | Purpose, scope, device profile, and design principles |
-| **[Architecture](docs/architecture.html)** | Components, boot-to-root flow, root services, SELinux policy worker |
-| **[Validation & results](docs/validation.html)** | Timeline, results table, sanitized UI captures, and limits |
-| **[Security & ethics](docs/security-ethics.html)** | Responsible publication, data handling, and scope |
-| **[Engineering notes](docs/engineering-notes.html)** | Research workflow and lessons learned |
-| **[FAQ](docs/faq.html)** | Common questions about the project and its limits |
+| **[Overview](docs/overview.md)** | Purpose, scope, device profile, and design principles |
+| **[Architecture](docs/architecture.md)** | Components, boot-to-root flow, root services, SELinux policy worker |
+| **[Validation & results](docs/validation.md)** | Timeline, results table, sanitized UI captures, and limits |
+| **[Security & ethics](docs/security-ethics.md)** | Responsible publication, data handling, and scope |
+| **[Engineering notes](docs/engineering-notes.md)** | Research workflow and lessons learned |
+| **[FAQ](docs/faq.md)** | Common questions about the project and its limits |
 
 ## What this project demonstrates
 
