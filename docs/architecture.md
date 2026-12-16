@@ -21,8 +21,8 @@ restoration. The diagram is conceptual and omits implementation details.
 | **Boot service** | Runs in the foreground after `BOOT_COMPLETED`; prepares packaged resources, starts the on-device flow, and retries clean failures. |
 | **On-device flow** | Prepares the device and performs the privilege handoff entirely from the app. No PC, ADB, or Shizuku is needed. |
 | **Root handoff** | Launches a root script that configures the user-space services and support files needed after the handoff. |
-| **lsrootd daemon** | User-space root service. Applies the UID allowlist, writes an audit log, and serves `su` requests over a local socket. |
-| **su client** | KernelSU-style command-line client. Requests a root shell, passes standard I/O descriptors, and reports exit status. |
+| **Root daemon** | User-space root service. Applies the UID allowlist, writes an audit log, and serves `su` requests over a local socket. |
+| **su client** | Command-line `su` client (`su -c`, standard I/O descriptors, exit status reporting). |
 | **`/system/bin` mirror** | A RAM-only mount mirror created at setup so the `su` binary is visible to all applications and shells. |
 | **Policy worker** | Detached process that compiles a minimal extended SELinux policy on-device, loads it, and restores Enforcing. |
 
@@ -37,8 +37,8 @@ restoration. The diagram is conceptual and omits implementation details.
    which prepares the packaged assets in private app storage.
 3. **Autonomous flow.** The app completes the on-device privilege flow. The
    device is briefly Permissive while the handoff is in progress.
-4. **Root handoff and user-space services.** The root script starts
-   `lsrootd`, creates the `/system/bin` mirror in the init mount namespace,
+4. **Root handoff and user-space services.** The root script starts the
+   root daemon, creates the `/system/bin` mirror in the init mount namespace,
    and launches a detached policy worker.
 5. **SELinux restoration.** The worker compiles and loads the extended
    policy, applies the required file labels, and switches the device back to
@@ -51,7 +51,7 @@ restoration. The diagram is conceptual and omits implementation details.
 
 ### The daemon and `su` protocol
 
-`lsrootd` is a root process started during the handoff. It listens on a local
+The root daemon is a root process started during the handoff. It listens on a local
 abstract socket and receives `su` requests through the `su` client.
 
 - Requests are authenticated using peer credentials from the local socket.
@@ -111,3 +111,5 @@ device policy and remain enforced.
   binaries.
 - The architecture is specific to this device and platform version; porting
   requires dedicated validation.
+
+<p align="center"><sub>See also: <a href="overview.md">Overview</a> · <a href="validation.md">Validation &amp; results</a> · <a href="engineering-notes.md">Engineering notes</a></sub></p>

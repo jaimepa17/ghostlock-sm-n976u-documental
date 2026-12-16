@@ -58,7 +58,7 @@
   <line x1="32" y1="234" x2="1168" y2="234" stroke="#e2e8f0"/>
 
   <rect x="160" y="254" width="238" height="92" class="box" fill="#f0fdfa" stroke="#99f6e4"/>
-  <text x="176" y="280" class="box-title">lsrootd daemon</text>
+  <text x="176" y="280" class="box-title">Root daemon</text>
   <text x="176" y="300" class="box-sub">allowlist by UID</text>
   <text x="176" y="318" class="box-sub">audit log + su protocol</text>
 
@@ -66,8 +66,8 @@
 
   <rect x="428" y="254" width="238" height="92" class="box" fill="#f0fdfa" stroke="#99f6e4"/>
   <text x="444" y="280" class="box-title">su client</text>
-  <text x="444" y="300" class="box-sub">request + fd passing</text>
-  <text x="444" y="318" class="box-sub">KernelSU-style CLI</text>
+  <text x="444" y="300" class="box-sub">request + standard I/O</text>
+  <text x="444" y="318" class="box-sub">su -c and exit status</text>
 
   <path d="M668 300 H694" class="arrow-teal"/>
 

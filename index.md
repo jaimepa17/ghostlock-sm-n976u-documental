@@ -49,6 +49,13 @@ Samsung Galaxy Note10+ 5G (SM-N976U).**
 
 ## Validation at a glance
 
+| Check | Result |
+|---|---|
+| Clean-boot self-contained root | 2/2 clean Enforcing boots with the integrated manager (4/4 with the test-harness build) |
+| SELinux Enforcing restored | 2/2 clean Enforcing boots, about eight seconds after the boot flow completed; stable more than 2 minutes on the same boot |
+| `su` from authorized clients | Manager UI, allowed test app, and Termux all return `uid=0(root)`; unlisted callers stay denied |
+| Caveats | Root is temporary (RAM-only); the privileged root domain remains permissive while system and apps are enforced |
+
 <p align="center">
   <img src="assets/diagrams/validation-timeline.svg" alt="Validation timeline from clean boot to su verification under Enforcing" width="100%">
 </p>
@@ -62,8 +69,13 @@ Samsung Galaxy Note10+ 5G (SM-N976U).**
 </p>
 
 <p align="center">
-  <img src="assets/screenshots/allowlist.png" alt="Per-UID allowlist entries with allow buttons" width="78%">
+  <img src="assets/screenshots/allowlist.png" alt="Per-UID allowlist entries with allow buttons and redacted UIDs" width="78%">
 </p>
+
+*Captures are from the real device UI. Status bars, personal app lists,
+package names, UIDs, internal process details, and SELinux context lines were
+cropped or redacted for publication; Spanish UI labels are translated in the
+page captions.*
 
 ---
 

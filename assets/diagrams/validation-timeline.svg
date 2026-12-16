@@ -41,7 +41,7 @@
   <circle cx="660" cy="120" r="16" fill="#0d9488"/>
   <text x="660" y="125" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700">4</text>
   <text x="660" y="70" text-anchor="middle" class="step-title">Root handoff</text>
-  <text x="660" y="168" text-anchor="middle" class="step-sub">lsrootd daemon</text>
+  <text x="660" y="168" text-anchor="middle" class="step-sub">Root daemon</text>
   <text x="660" y="184" text-anchor="middle" class="step-sub">+ /system/bin mirror</text>
 
   <!-- Step 5 -->
@@ -58,7 +58,7 @@
   <text x="1020" y="168" text-anchor="middle" class="step-sub">su -c id from manager,</text>
   <text x="1020" y="184" text-anchor="middle" class="step-sub">test app and Termux</text>
 
-  <!-- phase bands -->
+  <!-- timeline bands -->
   <rect x="70" y="232" width="510" height="38" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
   <text x="325" y="256" text-anchor="middle" class="label" fill="#2563eb">Brief Permissive window during on-device root setup</text>
 

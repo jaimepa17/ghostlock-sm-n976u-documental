@@ -31,7 +31,7 @@ as a limitation.
 
 ### How is `su` restricted?
 
-`lsrootd` checks the caller's UID against a persistent allowlist. The manager
+The root daemon checks the caller's UID against a persistent allowlist. The manager
 UI shows installed apps and lets the user toggle each UID between allow and
 deny. Every request is written to an audit log.
 
@@ -40,6 +40,20 @@ deny. Every request is written to an audit log.
 No claim is made for other devices. The setup depends on the specific
 device, Android version, kernel, and policy sources. Porting would require
 dedicated validation.
+
+### How repeatable is the boot flow?
+
+The self-contained clean-boot flow passed 4/4 clean Enforcing boots with the
+test-harness build and 2/2 clean Enforcing boots with the integrated manager;
+automatic Enforcing restoration passed 2/2 clean boots. Those counts show
+repeatable success for this build and device, not a statistical guarantee for
+every boot condition.
+
+### Does it support KernelSU modules, supercalls, or kernel-level root frameworks?
+
+No. Compatibility is limited to the user-space `su` interface (allow/deny,
+`-c`, standard I/O, and exit codes). Kernel-level modules, supercalls, and
+framework-specific APIs are out of scope.
 
 ### How do I use `su` from Termux?
 

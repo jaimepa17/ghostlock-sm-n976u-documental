@@ -64,9 +64,9 @@ propagates the mirror to application namespaces and the shell. The lesson:
 ### Detach long-running root work
 
 A root script that waited several seconds for an on-device compiler could be
-terminated while blocked. Launching slow work as a detached session
-(`setsid`) — the same pattern used for the root daemon — let the policy
-worker finish reliably while the main script exited.
+terminated while blocked. Launching slow work in its own detached session —
+the same pattern used for the root daemon — let the policy worker finish
+reliably while the main script exited.
 
 ### Treat the UI as part of the evidence
 

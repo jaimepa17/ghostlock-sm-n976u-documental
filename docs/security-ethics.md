@@ -38,11 +38,14 @@ The following remain **private** and are not distributed:
 - No serial numbers, IMEI, accounts, location data, or personal files are
   included in this repository.
 - Screenshots were cropped to remove the status bar (time, battery, network)
-  and the personal app list.
+  and the personal app list; package names, per-app UIDs, internal daemon
+  process details, and SELinux context lines were redacted. Redacted regions
+  are flattened pixels in re-encoded PNGs, and image metadata is stripped.
 - The app UI labels are in Spanish; the documentation provides English
   translations in captions.
-- The repository contains only Markdown, SVG diagrams, and sanitized PNG
-  captures.
+- The public repository contains only Markdown, Jekyll configuration, SVG
+  diagrams, and sanitized PNG captures.
+- See [`SECURITY.md`](../SECURITY.md) for the reporting policy.
 
 ## Responsible disclosure
 

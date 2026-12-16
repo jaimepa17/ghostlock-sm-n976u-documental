@@ -47,8 +47,8 @@ Termux, and with SELinux returned to **Enforcing** once root is available.
   toggles.
 - **Autonomous boot flow** — `BOOT_COMPLETED` starts a foreground service
   that runs the on-device flow and reports progress in logs.
-- **User-space root service** — a root daemon (`lsrootd`) exposing a
-  KernelSU-style `su` protocol, an allowlist by UID, audit logging, and a
+- **User-space root service** — a root daemon exposing a
+  command-line-compatible `su` protocol, an allowlist by UID, audit logging, and a
   `/system/bin` mirror visible to all apps.
 - **App and Termux support** — `su -c id` returns `uid=0(root)` from the
   manager, a dedicated test app, and Termux once their UID is allowed.
@@ -72,12 +72,12 @@ implementation details.*
 
 | Area | Observed result |
 |---|---|
-| Clean-boot autonomy | Manager starts from `BOOT_COMPLETED` and completes the on-device flow with no PC, ADB, or Shizuku |
-| Root access | `su -c id` returns `uid=0(root) gid=0(root) groups=0(root)` from the manager, a test app, and Termux |
-| Allowlist | Per-UID permissions persist across reboots; Termux was authorized from the manager UI |
-| SELinux | `getenforce` returns `Enforcing` after the policy worker completes (validated across consecutive clean boots) |
+| Clean-boot autonomy | Manager starts from `BOOT_COMPLETED` and completes the on-device flow with no PC, ADB, or Shizuku; validated on 2/2 clean Enforcing boots with the integrated manager (4/4 with the earlier test-harness build) |
+| Root access | `su -c id` returns `uid=0(root) gid=0(root) groups=0(root)` from the manager, a test app after it is allowed, and Termux; unlisted callers stay denied |
+| Allowlist | Default deny per UID; decisions persist across reboots; Termux was authorized from the manager UI |
+| SELinux | `getenforce` returns `Enforcing` about eight seconds after the policy worker completes (2/2 clean Enforcing boots) |
 | Stability | Longer than 2 minutes continuously in Enforcing on the same boot; no kernel panic in the final configuration |
-| Repeatability | Multiple clean-boot cycles reached automatic root; final manager integration completed repeated clean-boot runs |
+| Repeatability | 4/4 clean boots with the test-harness build; 2/2 clean boots with the integrated manager; 2/2 clean boots for Enforcing restoration |
 | Visual UI | Daemon status, `su` test, logs, and allowlist controls verified on-device |
 | Caveats | Root is temporary; the privileged root domain remains permissive while the rest of the system and apps are enforced |
 
@@ -90,15 +90,17 @@ implementation details.*
 </p>
 
 *Left: LS Root Manager — daemon active and **Probar su** (Test su) returning
-`uid=0(root)`. Right: dedicated test app running `su -c id`.*
+`uid=0(root)`. Right: dedicated test app running `su -c id`. Internal process
+details and SELinux context lines were redacted for publication.*
 
 <p align="center">
   <img src="assets/screenshots/allowlist.png" alt="Per-UID allowlist entries for LS Root Manager and LS Su Test with allow buttons" width="78%">
 </p>
 
-*Per-UID allowlist view. **Permitir** = Allow; both entries start in `deny`
-mode. The original app UI is in Spanish; status bar and personal app list were
-cropped for publication.*
+*Per-UID allowlist view. **Permitir** = Allow; **uid oculto** = UID hidden
+(package names and UIDs redacted for publication), **modo=deny** = deny mode.
+Both entries start in deny mode. The original app UI is in Spanish; the status
+bar and personal app list were cropped for publication.*
 
 ## Documentation map
 
@@ -108,6 +110,7 @@ cropped for publication.*
 | [Architecture](docs/architecture.md) | Components, boot-to-root flow, user-space root services, SELinux worker |
 | [Validation & results](docs/validation.md) | Validation timeline, results table, screenshot gallery, limits |
 | [Security & ethics](docs/security-ethics.md) | Scope, data handling, responsible disclosure, public/private split |
+| [Security policy](SECURITY.md) | Private reporting route for data/redaction or documentation concerns |
 | [Engineering notes](docs/engineering-notes.md) | Research workflow and lessons learned |
 | [FAQ](docs/faq.md) | Short answers about scope, limitations, and reproducibility |
 
