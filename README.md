@@ -1,51 +1,125 @@
-# GhostLock SM-N976U - Documentacion de investigacion (Fase 4)
+<h1 align="center">GhostLock SM-N976U</h1>
 
-Documentacion **solo documental** de una investigacion personal de seguridad
-sobre un Samsung Galaxy Note10+ 5G (SM-N976U, Android 12, kernel 4.14.190)
-propio, usando CVE-2026-43499 (GhostLock) como punto de partida.
+<p align="center">
+  <strong>Documentary notes on autonomous on-device root management,<br>
+  visual administration, and SELinux Enforcing restoration</strong>
+</p>
 
-> **Aviso**: este repositorio **no contiene ni distribuye el exploit**, codigo
-> de ataque, offsets, direcciones de kernel, binarios ni material replicable.
-> Es un diario de ingenieria, arquitectura y resultados a alto nivel. La
-> investigacion se realizo sobre un dispositivo propio, sin lucro y sin afectar
-> a terceros.
+<p align="center">
+  <img alt="Documentation only" src="https://img.shields.io/badge/content-documentation%20only-2563eb">
+  <img alt="No exploit distributed" src="https://img.shields.io/badge/exploit-not%20distributed-0d9488">
+  <img alt="Device specific research" src="https://img.shields.io/badge/scope-device--specific%20research-7c3aed">
+</p>
 
-## Resumen
+> **Documentary repository only.** This project contains no exploit code,
+> binaries, offsets, kernel addresses, or step-by-step offensive material.
+> It describes the architecture, validation, and engineering lessons from a
+> personal security research project on a personally owned device.
 
-El objetivo fue conseguir root persistente-durante-la-sesion en el dispositivo
-**sin PC, sin ADB y sin Shizuku tras cada reinicio**, con una app gestora
-visual en el propio telefono, y despues restaurar SELinux en modo Enforcing.
+## Overview
 
-Resultado final validado en arranques limpios:
+This repository documents a personal research project on a **Samsung Galaxy
+Note10+ 5G (SM-N976U, Android 12, kernel 4.14.190)** using
+**CVE-2026-43499 (GhostLock)** as a starting point.
 
-- La app gestora arranca sola en `BOOT_COMPLETED` y ejecuta el flujo de root.
-- Tras el arranque, `su -c id` devuelve `uid=0(root)` desde otras apps
-  (app de prueba y Termux) y desde la propia UI del manager.
-- El manager expone allowlist por UID, estado del daemon, logs y prueba de `su`.
-- SELinux vuelve a **Enforcing** automaticamente tras el root, con una
-  politica extendida compilada en el dispositivo.
-- El root es temporal (RAM): un reinicio lo limpia y el manager lo vuelve a
-  aplicar solo.
+The goal was to turn a locked-down, stock device into a self-contained root
+environment managed from a visual Android app: no PC, no ADB, and no Shizuku
+after a reboot, with a user-space `su` compatible with normal apps and
+Termux, and with SELinux returned to **Enforcing** once root is available.
 
-## Fases
+## At a glance
 
-| Fase | Contenido | Estado |
-|---|---|---|
-| 0 | Alcance, etica y base documental | Completada |
-| 1 | Manager visual, daemon de root en espacio de usuario, `su` y espejo de `/system/bin` | Completada |
-| 2 | Auto-root desde la app en arranque limpio Enforcing, sin ADB ni Shizuku | Completada |
-| 3 | Restauracion de SELinux Enforcing con politica extendida | Completada (dominio root permisivo) |
-| 4 | Repositorio documental publico (este borrador) | Publicada (v1) |
+| | |
+|---|---|
+| **Device** | Samsung Galaxy Note10+ 5G (SM-N976U) |
+| **Platform** | Android 12 · kernel 4.14.190 · locked stock firmware |
+| **Starting point** | CVE-2026-43499 (GhostLock) |
+| **Autonomy goal** | Root available after a clean boot without PC, ADB, or Shizuku |
+| **Result** | Visual manager app, boot-time autonomous root setup, `su` for authorized apps, Termux support, SELinux Enforcing restored |
+| **Root lifetime** | Temporary (RAM-only); a reboot clears it and the manager re-applies automatically |
+| **Public content** | Documentation, diagrams, and sanitized UI captures only |
+| **Private content** | Technical research artifacts remain private and are not distributed |
 
-## Estructura
+## What was built
 
-- `docs/bitacora-fases.md`: cronologia y retos a alto nivel.
-- `docs/arquitectura.md`: componentes y flujo de arranque.
-- `docs/resultados.md`: que se valido y con que limites.
-- `docs/seguridad-y-etica.md`: alcance, divulgacion y no distribucion.
-- `docs/lecciones-aprendidas.md`: aprendizajes de ingenieria.
+- **Visual root manager** — Android app with daemon status, one-tap `su`
+  test, refresh/log controls, and a per-UID allowlist with allow/deny
+  toggles.
+- **Autonomous boot flow** — `BOOT_COMPLETED` starts a foreground service
+  that runs the on-device flow and reports progress in logs.
+- **User-space root service** — a root daemon (`lsrootd`) exposing a
+  KernelSU-style `su` protocol, an allowlist by UID, audit logging, and a
+  `/system/bin` mirror visible to all apps.
+- **App and Termux support** — `su -c id` returns `uid=0(root)` from the
+  manager, a dedicated test app, and Termux once their UID is allowed.
+- **SELinux Enforcing restoration** — a detached policy worker compiles and
+  loads a minimal extended policy on-device and returns SELinux to Enforcing
+  automatically after the root handoff.
+- **Evidence-driven validation** — clean-boot runs, repeatability checks,
+  stability checks, daemon logs, and real UI captures (sanitized for
+  publication).
 
-## Estado
+## Architecture
 
-Documentacion publica v1.
-Sitio: https://jaimepa17.github.io/ghostlock-sm-n976u-documental/
+<p align="center">
+  <img src="assets/diagrams/architecture.svg" alt="High-level architecture diagram showing boot orchestration, user-space root services, SELinux restoration, and clients" width="100%">
+</p>
+
+*High-level architecture. The diagram is intentionally conceptual and omits
+implementation details.*
+
+## Validated outcomes
+
+| Area | Observed result |
+|---|---|
+| Clean-boot autonomy | Manager starts from `BOOT_COMPLETED` and completes the on-device flow with no PC, ADB, or Shizuku |
+| Root access | `su -c id` returns `uid=0(root) gid=0(root) groups=0(root)` from the manager, a test app, and Termux |
+| Allowlist | Per-UID permissions persist across reboots; Termux was authorized from the manager UI |
+| SELinux | `getenforce` returns `Enforcing` after the policy worker completes (validated across consecutive clean boots) |
+| Stability | Longer than 2 minutes continuously in Enforcing on the same boot; no kernel panic in the final configuration |
+| Repeatability | Multiple clean-boot cycles reached automatic root; final manager integration completed repeated clean-boot runs |
+| Visual UI | Daemon status, `su` test, logs, and allowlist controls verified on-device |
+| Caveats | Root is temporary; the privileged root domain remains permissive while the rest of the system and apps are enforced |
+
+## Gallery
+
+<p align="center">
+  <img src="assets/screenshots/manager-su.png" alt="LS Root Manager showing the daemon active and a successful su test returning uid=0(root)" width="46%">
+  &nbsp;&nbsp;
+  <img src="assets/screenshots/test-app-su.png" alt="Test app showing su -c id returning uid=0(root)" width="46%">
+</p>
+
+*Left: LS Root Manager — daemon active and **Probar su** (Test su) returning
+`uid=0(root)`. Right: dedicated test app running `su -c id`.*
+
+<p align="center">
+  <img src="assets/screenshots/allowlist.png" alt="Per-UID allowlist entries for LS Root Manager and LS Su Test with allow buttons" width="78%">
+</p>
+
+*Per-UID allowlist view. **Permitir** = Allow; both entries start in `deny`
+mode. The original app UI is in Spanish; status bar and personal app list were
+cropped for publication.*
+
+## Documentation map
+
+| Document | What you will find |
+|---|---|
+| [Overview](docs/overview.md) | Purpose, scope, device profile, design principles |
+| [Architecture](docs/architecture.md) | Components, boot-to-root flow, user-space root services, SELinux worker |
+| [Validation & results](docs/validation.md) | Validation timeline, results table, screenshot gallery, limits |
+| [Security & ethics](docs/security-ethics.md) | Scope, data handling, responsible disclosure, public/private split |
+| [Engineering notes](docs/engineering-notes.md) | Research workflow and lessons learned |
+| [FAQ](docs/faq.md) | Short answers about scope, limitations, and reproducibility |
+
+## Scope and ethics
+
+- Personal research on a personally owned device; no third-party devices.
+- No bootloader, partition, or firmware modifications; the live root
+  environment is in RAM and disappears on reboot.
+- No exploit code, binaries, offsets, or offensive instructions are
+  distributed. The public repository is documentary.
+- See [Security & ethics](docs/security-ethics.md) for the full statement.
+
+---
+
+<p align="center"><sub>Documentary release v1 · device-specific research · not a general-purpose rooting tool</sub></p>

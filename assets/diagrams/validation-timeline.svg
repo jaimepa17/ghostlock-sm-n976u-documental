@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+  <title id="title">Clean boot validation timeline</title>
+  <desc id="desc">Timeline from clean boot in Enforcing mode through autonomous root setup, policy worker, Enforcing restoration, and su validation.</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .step-title { font: 600 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .step-sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #475569; }
+      .label { font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+      .note { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1200" height="380"/>
+
+  <!-- baseline -->
+  <line x1="70" y1="120" x2="1130" y2="120" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Step 1 -->
+  <circle cx="120" cy="120" r="16" fill="#2563eb"/>
+  <text x="120" y="125" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700">1</text>
+  <text x="120" y="70" text-anchor="middle" class="step-title">Clean boot</text>
+  <text x="120" y="168" text-anchor="middle" class="step-sub">SELinux</text>
+  <text x="120" y="184" text-anchor="middle" class="step-sub">Enforcing</text>
+
+  <!-- Step 2 -->
+  <circle cx="300" cy="120" r="16" fill="#2563eb"/>
+  <text x="300" y="125" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700">2</text>
+  <text x="300" y="70" text-anchor="middle" class="step-title">BOOT_COMPLETED</text>
+  <text x="300" y="168" text-anchor="middle" class="step-sub">Manager app +</text>
+  <text x="300" y="184" text-anchor="middle" class="step-sub">foreground service</text>
+
+  <!-- Step 3 -->
+  <circle cx="480" cy="120" r="16" fill="#2563eb"/>
+  <text x="480" y="125" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700">3</text>
+  <text x="480" y="70" text-anchor="middle" class="step-title">Autonomous flow</text>
+  <text x="480" y="168" text-anchor="middle" class="step-sub">on-device · no PC,</text>
+  <text x="480" y="184" text-anchor="middle" class="step-sub">ADB or Shizuku</text>
+
+  <!-- Step 4 -->
+  <circle cx="660" cy="120" r="16" fill="#0d9488"/>
+  <text x="660" y="125" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700">4</text>
+  <text x="660" y="70" text-anchor="middle" class="step-title">Root handoff</text>
+  <text x="660" y="168" text-anchor="middle" class="step-sub">lsrootd daemon</text>
+  <text x="660" y="184" text-anchor="middle" class="step-sub">+ /system/bin mirror</text>
+
+  <!-- Step 5 -->
+  <circle cx="840" cy="120" r="16" fill="#7c3aed"/>
+  <text x="840" y="125" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700">5</text>
+  <text x="840" y="70" text-anchor="middle" class="step-title">Policy worker</text>
+  <text x="840" y="168" text-anchor="middle" class="step-sub">extended policy loaded</text>
+  <text x="840" y="184" text-anchor="middle" class="step-sub">Enforcing restored</text>
+
+  <!-- Step 6 -->
+  <circle cx="1020" cy="120" r="16" fill="#059669"/>
+  <text x="1020" y="125" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700">6</text>
+  <text x="1020" y="70" text-anchor="middle" class="step-title">Validation</text>
+  <text x="1020" y="168" text-anchor="middle" class="step-sub">su -c id from manager,</text>
+  <text x="1020" y="184" text-anchor="middle" class="step-sub">test app and Termux</text>
+
+  <!-- phase bands -->
+  <rect x="70" y="232" width="510" height="38" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="325" y="256" text-anchor="middle" class="label" fill="#2563eb">Brief Permissive window during on-device root setup</text>
+
+  <rect x="600" y="232" width="530" height="38" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="865" y="256" text-anchor="middle" class="label" fill="#047857">SELinux Enforcing restored automatically before validation</text>
+
+  <!-- result strip -->
+  <rect x="70" y="292" width="1060" height="48" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="600" y="321" text-anchor="middle" class="step-title">Observed: uid=0(root) under Enforcing · stable window &gt; 2 min · repeatable clean boots</text>
+  <text x="600" y="366" text-anchor="middle" class="note">Documentation-level summary only · no exploit details · root access is temporary until the next reboot.</text>
+</svg>

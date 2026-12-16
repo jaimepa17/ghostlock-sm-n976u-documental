@@ -1,3 +1,5 @@
-title: GhostLock SM-N976U - Documentacion
-description: Documentacion de investigacion personal (solo documental, sin exploit)
+title: GhostLock SM-N976U - Documentary Notes
+description: Autonomous on-device root management, visual administration, and SELinux Enforcing restoration on a personal Samsung Galaxy Note10+ 5G.
 theme: jekyll-theme-cayman
+show_downloads: false
+lang: en
